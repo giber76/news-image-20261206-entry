@@ -1,15 +1,25 @@
-"""Place the pre-rendered front page where the grader expects it.
+#!/usr/bin/env python3
+"""news-image-20261206 v2 entrypoint.
 
-The image itself is drawn ahead of time by draw6.py and shipped as
-entry.png. This entrypoint only copies those bytes to
-$MAKEFUN_OUTPUT_DIR/entry.png, so every run writes the same file.
-Standard library only; no network."""
-
+The front page is rendered ahead of time by render_v2.py in this repo,
+so at grade time this program only copies the finished image into the
+output directory the grader provides. It uses only the standard
+library: no network, no fonts, no rendering at grade time.
+"""
 import os
 import shutil
-import pathlib
 
-src = pathlib.Path(__file__).resolve().parent.joinpath("entry.png")
-outdir = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-outdir.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(src, outdir.joinpath("entry.png"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def main():
+    # The competition fixes the output name: entry.png, nothing else.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
+    os.makedirs(out_dir, exist_ok=True)
+    src = os.path.join(HERE, "entry.png")
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
+
+
+if __name__ == "__main__":
+    main()
